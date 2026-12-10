@@ -1,4 +1,6 @@
-# SQL Server table partitioning: migration and maintenance
+# SQLStrata
+
+**SQL Server table partitioning, one stratum per year: migration and maintenance.**
 
 T-SQL scripts that partition a large, continuously used SQL Server table by year, **without stopping the application for more than a few minutes**, then maintain it partition by partition.
 
@@ -79,7 +81,7 @@ maintenance\
     04-add-years.sql               SPLIT: partitions beyond LastYear
     05-archive-year.sql            SWITCH: a past year out to dbo.T_Data_Archive
 tests\
-    Invoke-PartitioningTest.ps1    End-to-end test on a test instance
+    Invoke-SQLStrataTest.ps1    End-to-end test on a test instance
 ```
 
 ## Requirements
@@ -182,10 +184,10 @@ The aligned index on `Data_Value` is the trade-off of this design: without a fil
 
 ## Tests
 
-`tests\Invoke-PartitioningTest.ps1` runs the whole migration on a test instance, step by step as in production, and checks each result. It runs on the SQL Server machine (Windows PowerShell 5.1 and `sqlcmd`):
+`tests\Invoke-SQLStrataTest.ps1` runs the whole migration on a test instance, step by step as in production, and checks each result. It runs on the SQL Server machine (Windows PowerShell 5.1 and `sqlcmd`):
 
 ```powershell
-.\tests\Invoke-PartitioningTest.ps1 -ServerInstance . -WorkFolder D:\PartitioningTest -ToolsDatabase dba_tools -Cleanup
+.\tests\Invoke-SQLStrataTest.ps1 -ServerInstance . -WorkFolder D:\SQLStrataTest -ToolsDatabase dba_tools -Cleanup
 ```
 
 Among its 42 checks: the copy can be resumed; rows written during the copy are caught by the delta; the swap refuses to run while rows are missing; the partitioned table gets the original names; a fragmented partition of 2024 is rebuilt while the other partitions are left untouched; its incremental statistics are updated; the integrity check jobs select the right filegroups; `IndexOptimize` leaves `dbo.T_Data` out; two years can be added; a year can be archived and purged.

@@ -16,7 +16,7 @@
     failure. The test database is DROPPED and created again.
 
 .EXAMPLE
-    .\tests\Invoke-PartitioningTest.ps1 -ServerInstance . -WorkFolder D:\PartitioningTest -ToolsDatabase dba_tools -Cleanup
+    .\tests\Invoke-SQLStrataTest.ps1 -ServerInstance . -WorkFolder D:\SQLStrataTest -ToolsDatabase dba_tools -Cleanup
 #>
 [CmdletBinding()]
 param(
