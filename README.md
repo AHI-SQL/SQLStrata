@@ -81,7 +81,7 @@ maintenance\
     04-add-years.sql               SPLIT: partitions beyond LastYear
     05-archive-year.sql            SWITCH: a past year out to dbo.T_Data_Archive
 tests\
-    Invoke-SQLStrataTest.ps1    End-to-end test on a test instance
+    Invoke-SQLStrataTest.ps1       End-to-end test on a test instance
 ```
 
 ## Requirements
